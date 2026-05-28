@@ -1,0 +1,257 @@
+@import "tailwindcss";
+
+:root {
+  --background: #041c1c;
+  --background-base: #041c1c;
+  --midground: #ffe6cb;
+  --midground-base: #ffe6cb;
+  --foreground: #ffe6cb;
+  --warm-glow: rgba(255, 189, 56, 0.35);
+
+  --tier-copper: #b87333;
+  --tier-silver: #c0c7d2;
+  --tier-gold: #f2c94c;
+  --tier-diamond: #67e8f9;
+  --tier-olympian: #c084fc;
+
+  --card-bg: color-mix(in srgb, var(--midground-base) 4%, var(--background-base));
+  --card-border: color-mix(in srgb, var(--midground-base) 15%, transparent);
+  --muted: color-mix(in srgb, var(--midground-base) 55%, var(--background-base));
+  --text-secondary: color-mix(in srgb, var(--midground-base) 80%, var(--background-base));
+  --accent-surface: color-mix(in srgb, var(--midground-base) 8%, var(--background-base));
+
+  --radius: 0;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-lg: calc(var(--radius) + 4px);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  position: relative;
+}
+
+/* Marble texture overlay */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background:
+    /* Large sweeping veins */
+    radial-gradient(ellipse 80% 50% at 20% 30%, color-mix(in srgb, var(--midground-base) 50%, transparent), transparent 60%),
+    radial-gradient(ellipse 60% 80% at 75% 60%, color-mix(in srgb, var(--midground-base) 40%, transparent), transparent 55%),
+    radial-gradient(ellipse 90% 40% at 50% 80%, color-mix(in srgb, var(--midground-base) 30%, transparent), transparent 50%),
+    /* Fine veins */
+    radial-gradient(ellipse 30% 120% at 35% 20%, color-mix(in srgb, var(--midground-base) 60%, transparent), transparent 45%),
+    radial-gradient(ellipse 25% 100% at 65% 70%, color-mix(in srgb, var(--midground-base) 45%, transparent), transparent 40%),
+    radial-gradient(ellipse 40% 60% at 10% 60%, color-mix(in srgb, var(--midground-base) 25%, transparent), transparent 50%),
+    /* Subtle spots */
+    radial-gradient(circle 200px at 30% 40%, color-mix(in srgb, var(--midground-base) 20%, transparent), transparent),
+    radial-gradient(circle 300px at 70% 30%, color-mix(in srgb, var(--midground-base) 15%, transparent), transparent),
+    radial-gradient(circle 250px at 50% 70%, color-mix(in srgb, var(--midground-base) 12%, transparent), transparent);
+  background-size: 100% 100%;
+  mix-blend-mode: screen;
+}
+
+/* Ensure content sits above texture */
+body > * { position: relative; z-index: 1; }
+
+/* Grain overlay */
+.grain {
+  position: relative;
+}
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.08;
+  pointer-events: none;
+  background: repeating-conic-gradient(currentColor 0% 25%, #0000 0% 50%) 0 0 / 2px 2px;
+}
+
+/* Kicker label style (from achievements plugin) */
+.ha-kicker {
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: .18em;
+  font-size: .72rem;
+  font-family: var(--font-mono);
+}
+
+/* Card base */
+.ha-card {
+  --ha-tier: var(--card-border);
+  position: relative;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--ha-tier) 46%, var(--card-border));
+  background: radial-gradient(circle at 2.6rem 2.2rem, color-mix(in srgb, var(--ha-tier) 16%, transparent), transparent 34%), linear-gradient(180deg, rgba(255,255,255,.04), transparent), color-mix(in srgb, var(--card-bg) 92%, #000);
+  transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+}
+.ha-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--ha-tier);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ha-tier) 16%, transparent);
+}
+
+/* Tier badges */
+.ha-tier-badge {
+  border: 1px solid var(--ha-tier);
+  color: var(--ha-tier);
+  background: color-mix(in srgb, var(--ha-tier) 10%, transparent);
+  padding: .16rem .38rem;
+  font-size: .67rem;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  font-family: var(--font-mono);
+}
+
+/* Tier color classes */
+.tier-copper { --ha-tier: var(--tier-copper); }
+.tier-silver { --ha-tier: var(--tier-silver); }
+.tier-gold { --ha-tier: var(--tier-gold); box-shadow: 0 0 22px rgba(242,201,76,.08); }
+.tier-diamond { --ha-tier: var(--tier-diamond); box-shadow: 0 0 24px rgba(103,232,249,.1); }
+.tier-olympian { --ha-tier: var(--tier-olympian); box-shadow: 0 0 34px rgba(192,132,252,.18); }
+
+/* Progress bar (from achievements plugin) */
+.ha-progress-track {
+  height: .48rem;
+  border: 1px solid color-mix(in srgb, var(--ha-tier) 34%, var(--card-border));
+  background: rgba(0,0,0,.22);
+  overflow: hidden;
+}
+.ha-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--ha-tier), color-mix(in srgb, var(--ha-tier) 48%, white));
+}
+
+/* Tier step legend */
+.ha-tier-step {
+  --ha-tier: var(--card-border);
+  display: inline-flex;
+  align-items: center;
+  gap: .32rem;
+  color: var(--ha-tier);
+  border: 1px solid color-mix(in srgb, var(--ha-tier) 52%, var(--card-border));
+  background: color-mix(in srgb, var(--ha-tier) 8%, transparent);
+  padding: .28rem .45rem;
+  font-size: .72rem;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+.ha-tier-step i {
+  width: .55rem;
+  height: .55rem;
+  background: var(--ha-tier);
+  display: inline-block;
+}
+
+/* Criteria/details block */
+.ha-criteria {
+  border: 1px solid color-mix(in srgb, var(--ha-tier) 28%, var(--card-border));
+  background: color-mix(in srgb, var(--ha-tier) 5%, transparent);
+}
+.ha-criteria summary {
+  cursor: pointer;
+  padding: .5rem .65rem;
+  color: var(--ha-tier);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  font-size: .66rem;
+  font-family: var(--font-mono);
+  user-select: none;
+}
+.ha-criteria summary:hover {
+  background: color-mix(in srgb, var(--ha-tier) 8%, transparent);
+}
+
+/* Guide grid */
+.ha-guide {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: .75rem;
+}
+.ha-guide > div {
+  border: 1px solid var(--card-border);
+  background: color-mix(in srgb, var(--card-bg) 82%, transparent);
+  padding: .85rem 1rem;
+}
+.ha-guide strong {
+  display: block;
+  margin-bottom: .45rem;
+  font-size: .78rem;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-family: var(--font-mono);
+}
+
+/* Animations */
+@keyframes ha-fade-in { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+.animate-fade-in { animation: ha-fade-in .25s ease-out; }
+
+/* Scrollable tables */
+.table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+pre { font-size: 0.6875rem; }
+@media (min-width: 640px) { pre { font-size: 0.8125rem; } }
+
+@media (hover: none) {
+  .ha-card:hover { transform: none; box-shadow: none; }
+}
+
+/* Dropdown scrollbar (dark theme match) */
+.ha-dropdown { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--text-secondary) 30%, transparent) transparent; }
+.ha-dropdown::-webkit-scrollbar { width: 6px; }
+.ha-dropdown::-webkit-scrollbar-track { background: transparent; }
+.ha-dropdown::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--text-secondary) 30%, transparent); border-radius: 3px; }
+.ha-dropdown::-webkit-scrollbar-thumb:hover { background: color-mix(in srgb, var(--text-secondary) 50%, transparent); }
+
+/* Responsive */
+@media (max-width: 980px) {
+  .ha-guide { grid-template-columns: 1fr; }
+}
+
+/* Hero glow effect */
+.ha-hero {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--card-border);
+  background: radial-gradient(circle at 12% 0, rgba(103,232,249,.13), transparent 30%), linear-gradient(135deg, color-mix(in srgb, var(--card-bg) 88%, transparent), color-mix(in srgb, var(--midground-base) 6%, transparent));
+}
+.ha-hero:before {
+  content: "";
+  position: absolute;
+  inset: auto -10% -80% -10%;
+  height: 180%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(242,201,76,.12), transparent 55%);
+}
+
+/* Stat card */
+.ha-stat-label {
+  color: var(--text-secondary);
+  font-size: .75rem;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  font-family: var(--font-mono);
+}
+.ha-stat-value {
+  margin-top: .35rem;
+  font-size: 1.4rem;
+  font-weight: 750;
+  letter-spacing: -0.035em;
+}
